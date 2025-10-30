@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration-Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gray-300 font-sans">
+
+  <div class="bg-gradient-to-r from-indigo-300 via-purple-500 to-pink-200 p-8 rounded-xl shadow-xl w-96">
+    <h1 class="text-3xl font-bold text-center mb-6">Registration Form</h1>
+
+    <form id="regForm" class="flex flex-col gap-4">
+      <!-- UserName -->
+      <input type="text" id="username" placeholder="UserName" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+      <!-- Email -->
+      <input type="email" id="email" placeholder="EmailAddress" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Password -->
+      <div class="relative">
+        <input type="password" id="password" placeholder="Password" class="border-2 border-gray-300 rounded-lg p-2 w-full pr-10 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <span id="togglePass" class="absolute right-2 top-2 cursor-pointer text-gray-500"></span>
+      </div>
+
+      <!-- Confirm Password -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Captcha -->
+      <div class="flex items-center gap-2">
+        <div id="captcha" class="bg-gray-200 px-3 py-2 rounded font-mono select-none"></div>
+        <button type="button" id="refreshCaptcha" class="bg-blue-400 text-white px-2 py-1 rounded"><i class="fa-solid fa-rotate-right"></i></button>
+      </div>
+      <input type="text" id="captchaInput" placeholder="Enter Captcha" class="border-2 border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+      <!-- Submit -->
+      <button type="submit" id="submitBtn" disabled class="bg-green-500 text-white px-4 py-2 rounded font-semibold hover:bg-green-600 disabled:opacity-60">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const captchaDiv = document.getElementById("captcha");
+    const captchaInput = document.getElementById("captchaInput");
+    const refreshCaptcha = document.getElementById("refreshCaptcha");
+    const submitBtn = document.getElementById("submitBtn");
+    const togglePass = document.getElementById("togglePass");
+
+    let captchaCode = "";
+
+    // Generate simple 5-letter captcha
+    function generateCaptcha() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789@#$%&*";
+      captchaCode = "";
+      for(let i=0;i<5;i++){
+        captchaCode += chars.charAt(Math.floor(Math.random()*chars.length));
+      }
+      captchaDiv.textContent = captchaCode;
+    }
+
+    generateCaptcha();
+    refreshCaptcha.addEventListener("click", generateCaptcha);
+
+    // Show/hide password
+    togglePass.addEventListener("click", () => {
+      password.type = password.type === "password" ? "text" : "password";
+    });
+
+    // Enable submit button if all fields valid
+    function validateForm() {
+      if(username.value && email.value && password.value && confirmPassword.value &&
+         password.value === confirmPassword.value &&
+         captchaInput.value.toUpperCase() === captchaCode.toUpperCase()) {
+        submitBtn.disabled = false;
+      } else {
+        submitBtn.disabled = true;
+      }
+    }
+
+    [username, email, password, confirmPassword, captchaInput].forEach(input => {
+      input.addEventListener("input", validateForm);
+    });
+
+    document.getElementById("regForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+      alert("Registration Successful!");
+      // Reset form
+      username.value = email.value = password.value = confirmPassword.value = captchaInput.value = "";
+      generateCaptcha();
+      submitBtn.disabled = true;
+    });
+  </script>
+
+</body>
+</html>
